@@ -78,7 +78,8 @@ def main():
     threshold = lead / (lead + advantage)
     earliest = (lead - 2 * ERROR) / (lead + advantage)
     latest = (lead + 2 * ERROR) / (lead + advantage)
-    assert 0 < earliest < threshold < latest < 1
+    if (threshold, earliest, latest) != (Fraction(57, 85), Fraction(164, 255), Fraction(178, 255)):
+        raise ValueError("Reported crossover or rounding bounds differ")
     print(f"Retrieval-weight crossover: {threshold} = {float(threshold):.4%}")
     print(f"Rounding range: {float(earliest):.4%} to {float(latest):.4%}")
 
