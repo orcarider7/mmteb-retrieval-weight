@@ -2,6 +2,10 @@
 
 Using the printed scores, GritLM-7B and multilingual-e5-large-instruct tie when retrieval receives **57/85 of the total weight (about 67.06%)** and the other seven categories split the balance equally. Above that weight GritLM-7B leads. With eight equal weights multilingual-e5-large-instruct leads, and it stays first under every single-category omission. This calculation covers all 12 models in the MTEB(Multilingual) block of Enevoldsen et al.'s ICLR 2025 Table 2. [Published paper, Table 2, p. 8](https://proceedings.iclr.cc/paper_files/paper/2025/file/fc0e3f908a2116ba529ad0a1530a3675-Paper-Conference.pdf#page=8)
 
+## Why vary the retrieval weight?
+
+Benchmarks such as BEIR measure retrieval across heterogeneous collections. MMTEB evaluates embeddings across task categories and prints several summaries, including an equal-weight category mean. A reader expecting retrieval to dominate their use of a model may want to know how much emphasis a category would need to change that reported ordering. The analysis traces one explicit path through the category weights and checks how the printed score precision affects the crossover. That path is a sensitivity analysis of Table 2. It does not assign frequencies to a real workload. [Thakur et al., BEIR](https://arxiv.org/abs/2104.08663) · [Enevoldsen et al., MMTEB aggregation](https://arxiv.org/html/2502.13595#S3)
+
 ## Reproduction
 
 The mean of the eight printed category scores reproduces the reported category mean for every model when rounded to one decimal, with exact halves rounded up. The three leading means are 62.1000 for multilingual-e5-large-instruct, 60.1125 for GritLM-7B and 59.9000 for e5-mistral-7b-instruct. These means give each category equal weight. The paper also reports an all-task mean and a separate task-level Borda ranking. Table 2 omits instruction retrieval from the category mean because of limited model support. We use the category scores from the publication and perform no new embedding inference. [Paper, sections 3.2 and 3.3](https://arxiv.org/html/2502.13595#S3)
